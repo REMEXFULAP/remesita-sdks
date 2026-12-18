@@ -1,5 +1,5 @@
 <p>
-  <a href="../README.es.md">← Todos los SDKs</a> · <a href="./README.md">English</a> · <strong>Español</strong>
+  <a href="../README.es.md">← Todos los SDKs</a> · 🇺🇸 <a href="./README.md">English</a> · <strong>🇪🇸 Español</strong>
 </p>
 
 # SDK Oficial de Remesita para C# / .NET (`Remesita.Sdk`)

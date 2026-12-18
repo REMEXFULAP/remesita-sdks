@@ -1,5 +1,5 @@
 <p>
-  <a href="../../README.es.md">← Todos los SDKs</a> · <a href="../en/authentication-and-security.md">English</a> · <strong>Español</strong>
+  <a href="../../README.es.md">← Todos los SDKs</a> · 🇺🇸 <a href="../en/authentication-and-security.md">English</a> · <strong>🇪🇸 Español</strong>
 </p>
 
 # Autenticación, Seguridad y Límites de Tasa

@@ -1,5 +1,5 @@
 <p>
-  <a href="../../README.es.md">← Todos los SDKs</a> · <a href="../en/webhooks-and-payments.md">English</a> · <strong>Español</strong>
+  <a href="../../README.es.md">← Todos los SDKs</a> · 🇺🇸 <a href="../en/webhooks-and-payments.md">English</a> · <strong>🇪🇸 Español</strong>
 </p>
 
 # Checkout Alojado, Autorización en 2 Pasos y Webhooks

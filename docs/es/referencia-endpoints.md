@@ -1,5 +1,5 @@
 <p>
-  <a href="../../README.es.md">← Todos los SDKs</a> · <a href="../en/endpoints-reference.md">English</a> · <strong>Español</strong>
+  <a href="../../README.es.md">← Todos los SDKs</a> · 🇺🇸 <a href="../en/endpoints-reference.md">English</a> · <strong>🇪🇸 Español</strong>
 </p>
 
 # Matriz Completa de 24 Endpoints por SDK

@@ -1,5 +1,5 @@
 <p>
-  <a href="../../README.md">← All SDKs</a> · <strong>English</strong> · <a href="../es/referencia-endpoints.md">Español</a>
+  <a href="../../README.md">← All SDKs</a> · <strong>🇺🇸 English</strong> · 🇪🇸 <a href="../es/referencia-endpoints.md">Español</a>
 </p>
 
 # Complete 24-Endpoint Cross-SDK Matrix

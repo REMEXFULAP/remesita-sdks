@@ -8,7 +8,7 @@
 24 operaciones verificadas · Renovación automática de token · Backoff `Retry-After` · Webhooks HMAC-SHA256.
 
 <p>
-  <a href="./README.md">English</a> · <strong><a href="./README.es.md">Español</a></strong>
+  🇺🇸 <a href="./README.md">English</a> · <strong>🇪🇸 <a href="./README.es.md">Español</a></strong>
 </p>
 
 [![CI Matrix](https://github.com/REMEXFULAP/remesita-sdks/actions/workflows/ci.yml/badge.svg)](https://github.com/REMEXFULAP/remesita-sdks/actions/workflows/ci.yml)
@@ -38,12 +38,12 @@ Cada SDK de este monorepo implementa los **24 endpoints públicos de la API de R
 
 | Lenguaje | Paquete / Módulo | Requisito de Runtime | Instalación desde GitHub / Monorepo | Documentación |
 | :--- | :--- | :--- | :--- | :--- |
-| **PHP** | `remexfulap/remesita-sdk` | `PHP >= 7.4` (`ext-curl`, `ext-json`) | Repositorio VCS / ruta local → [`php/`](./php) | [Español](./php/README.es.md) · [English](./php/README.md) |
-| **TypeScript / Node** | `@remesita/sdk` | `Node.js >= 18` (`fetch`) | `npm install "git+https://github.com/REMEXFULAP/remesita-sdks.git#path:typescript"` *(o `./typescript`)* | [Español](./typescript/README.es.md) · [English](./typescript/README.md) |
-| **Python** | `remesita-sdk` | `Python >= 3.9` (solo stdlib) | `pip install "git+https://github.com/REMEXFULAP/remesita-sdks.git#subdirectory=python"` | [Español](./python/README.es.md) · [English](./python/README.md) |
-| **Go** | `github.com/REMEXFULAP/remesita-sdks/go` | `Go >= 1.21` (solo stdlib) | `go get github.com/REMEXFULAP/remesita-sdks/go@main` | [Español](./go/README.es.md) · [English](./go/README.md) |
-| **Dart / Flutter** | `remesita_sdk` | `Dart >= 3.2` (solo stdlib) | Dependencia Git en `pubspec.yaml` → `path: dart` | [Español](./dart/README.es.md) · [English](./dart/README.md) |
-| **C# / .NET** | `Remesita.Sdk` | `.NET >= 8.0` (solo stdlib) | Referencia a proyecto → `csharp/src/Remesita.Sdk/Remesita.Sdk.csproj` | [Español](./csharp/README.es.md) · [English](./csharp/README.md) |
+| **PHP** | `remexfulap/remesita-sdk` | `PHP >= 7.4` (`ext-curl`, `ext-json`) | Repositorio VCS / ruta local → [`php/`](./php) | [🇪🇸 Español](./php/README.es.md) · [🇺🇸 English](./php/README.md) |
+| **TypeScript / Node** | `@remesita/sdk` | `Node.js >= 18` (`fetch`) | `npm install "git+https://github.com/REMEXFULAP/remesita-sdks.git#path:typescript"` *(o `./typescript`)* | [🇪🇸 Español](./typescript/README.es.md) · [🇺🇸 English](./typescript/README.md) |
+| **Python** | `remesita-sdk` | `Python >= 3.9` (solo stdlib) | `pip install "git+https://github.com/REMEXFULAP/remesita-sdks.git#subdirectory=python"` | [🇪🇸 Español](./python/README.es.md) · [🇺🇸 English](./python/README.md) |
+| **Go** | `github.com/REMEXFULAP/remesita-sdks/go` | `Go >= 1.21` (solo stdlib) | `go get github.com/REMEXFULAP/remesita-sdks/go@main` | [🇪🇸 Español](./go/README.es.md) · [🇺🇸 English](./go/README.md) |
+| **Dart / Flutter** | `remesita_sdk` | `Dart >= 3.2` (solo stdlib) | Dependencia Git en `pubspec.yaml` → `path: dart` | [🇪🇸 Español](./dart/README.es.md) · [🇺🇸 English](./dart/README.md) |
+| **C# / .NET** | `Remesita.Sdk` | `.NET >= 8.0` (solo stdlib) | Referencia a proyecto → `csharp/src/Remesita.Sdk/Remesita.Sdk.csproj` | [🇪🇸 Español](./csharp/README.es.md) · [🇺🇸 English](./csharp/README.md) |
 
 ---
 

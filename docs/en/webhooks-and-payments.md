@@ -1,5 +1,5 @@
 <p>
-  <a href="../../README.md">← All SDKs</a> · <strong>English</strong> · <a href="../es/webhooks-y-pagos.md">Español</a>
+  <a href="../../README.md">← All SDKs</a> · <strong>🇺🇸 English</strong> · 🇪🇸 <a href="../es/webhooks-y-pagos.md">Español</a>
 </p>
 
 # Hosted Checkout, 2-Step Payment Auth & Webhook Verification

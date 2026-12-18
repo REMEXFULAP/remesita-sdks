@@ -1,5 +1,5 @@
 <p>
-  <a href="../README.md">← All SDKs</a> · <strong>English</strong> · <a href="./README.es.md">Español</a>
+  <a href="../README.md">← All SDKs</a> · <strong>🇺🇸 English</strong> · 🇪🇸 <a href="./README.es.md">Español</a>
 </p>
 
 # Remesita TypeScript / Node.js SDK (`@remesita/sdk`)
