@@ -390,7 +390,7 @@
                   "recipientIso": { "type": "string" },
                   "recipientRelationship": { "type": "string" },
                   "reference": { "type": "string" },
-                  "paymentMethod": { "type": "string", "enum": ["WALLET", "PREPAID_CARD_BALANCE"] },
+                  "paymentMethod": { "type": "string", "enum": ["WALLET"] },
                   "senderName": { "type": "string" },
                   "senderPhone": { "type": "string" },
                   "senderEmail": { "type": "string" },

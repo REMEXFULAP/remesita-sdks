@@ -130,7 +130,7 @@ export interface CreateOrderParams {
   recipientIso?: string;
   recipientRelationship?: string;
   reference?: string;
-  paymentMethod?: 'WALLET' | 'PREPAID_CARD_BALANCE';
+  paymentMethod?: 'WALLET';
   senderName?: string;
   senderPhone?: string;
   senderEmail?: string;
