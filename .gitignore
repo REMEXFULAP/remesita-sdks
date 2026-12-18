@@ -1,0 +1,32 @@
+.DS_Store
+*.log
+
+# PHP
+php/vendor/
+php/.phpunit.cache/
+
+# TypeScript / Node
+typescript/node_modules/
+typescript/dist/
+typescript/*.tsbuildinfo
+
+# Python
+python/__pycache__/
+python/.pytest_cache/
+python/*.egg-info/
+python/build/
+python/dist/
+*/__pycache__/
+
+# Go
+go/bin/
+
+# Dart
+dart/.dart_tool/
+dart/.packages
+dart/build/
+
+# C#
+csharp/**/bin/
+csharp/**/obj/
+csharp/.vs/

@@ -1,0 +1,600 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "REMESITA API REST",
+    "version": "1.1.0",
+    "description": "Canonical OpenAPI 3.0.3 specification for the public Remesita REST API (all 24 operations across Auth, Account, Payment Links, Payment Authorization Flow, Operations/Orders, and Wallet)."
+  },
+  "servers": [
+    {
+      "url": "https://api.remesita.com",
+      "description": "Production Remesita API"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT or Remesita accessToken"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "code": { "type": "string" },
+          "error": { "type": "string" },
+          "errorCode": { "type": "integer" }
+        }
+      },
+      "DistributionItem": {
+        "type": "object",
+        "required": ["account"],
+        "properties": {
+          "account": { "type": "string" },
+          "fixed_amount": { "type": "number" },
+          "percentage_amount": { "type": "number" }
+        }
+      },
+      "SubscriptionConfig": {
+        "type": "object",
+        "required": ["amount", "frequency", "start", "end"],
+        "properties": {
+          "id": { "type": "integer" },
+          "amount": { "type": "number" },
+          "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly", "yearly"] },
+          "times": { "type": "integer" },
+          "start": { "type": "string", "format": "date-time" },
+          "end": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/rest/v1/auth": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Exchange api_key and api_secret for a short-lived accessToken",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["api_key", "api_secret"],
+                "properties": {
+                  "api_key": { "type": "string" },
+                  "api_secret": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Authenticated user and accessToken (note: server may include 'Bearer ' prefix)" },
+          "401": { "description": "Invalid API credentials" },
+          "403": { "description": "Restricted account" },
+          "511": { "description": "TOTP step-up verification required" }
+        }
+      }
+    },
+    "/rest/v1/me": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get authenticated customer profile",
+        "responses": {
+          "200": { "description": "Customer profile payload including remPoints and telegramCommunityInviteLink" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "patch": {
+        "tags": ["Profile"],
+        "summary": "Update authenticated customer profile fields",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "gender": { "type": "string", "enum": ["M", "F", "O"] },
+                  "countryIso": { "type": "string" },
+                  "phone": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Updated profile" },
+          "401": { "description": "Unauthorized" },
+          "409": { "description": "Phone already registered" },
+          "422": { "description": "Validation error" }
+        }
+      }
+    },
+    "/rest/v1/business": {
+      "get": {
+        "tags": ["Business"],
+        "summary": "List business units owned by the authenticated user",
+        "responses": {
+          "200": { "description": "Array of business unit descriptors" },
+          "401": { "description": "Unauthorized" },
+          "428": { "description": "Policy signature required" }
+        }
+      }
+    },
+    "/rest/v1/user/lookup-code/{code}": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Look up customer public details by referral/customer code",
+        "parameters": [
+          { "name": "code", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Customer lookup result" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Customer code not found" }
+        }
+      }
+    },
+    "/rest/v1/balance": {
+      "get": {
+        "tags": ["Balance"],
+        "summary": "Get consolidated wallet/account balance",
+        "responses": {
+          "200": { "description": "Balance summary" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/rest/v1/limits": {
+      "get": {
+        "tags": ["Limits"],
+        "summary": "Get level limits and enabled SKUs for the customer",
+        "parameters": [
+          { "name": "locale", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Level and per-SKU limits" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Non-customer account" }
+        }
+      }
+    },
+    "/rest/v1/payment-link": {
+      "post": {
+        "tags": ["Payment Links"],
+        "summary": "Create a hosted checkout payment link",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["concept"],
+                "properties": {
+                  "businessUnitId": { "type": "string" },
+                  "amount": { "type": "number" },
+                  "concept": { "type": "string" },
+                  "ipnUrl": { "type": "string" },
+                  "successUrl": { "type": "string" },
+                  "cancelUrl": { "type": "string" },
+                  "customId": { "type": "string" },
+                  "payerName": { "type": "string" },
+                  "payerPhone": { "type": "string" },
+                  "payerEmail": { "type": "string" },
+                  "collectionAccount": { "type": "string" },
+                  "feeAssumedBy": { "type": "string", "enum": ["payer", "collector"] },
+                  "methods": { "type": "array", "items": { "type": "string" } },
+                  "allowTips": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Created payment link ({link, cutid, address, reference, expire_at})" },
+          "400": { "description": "Validation / amount range error" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Business not approved or forbidden collection wallet" },
+          "429": { "description": "Payment link quota reached" }
+        }
+      }
+    },
+    "/rest/v1/payment/{businessUnitIdOrWallet}/links": {
+      "get": {
+        "tags": ["Payment Links"],
+        "summary": "List payment links owned by a business unit or personal wallet",
+        "parameters": [
+          { "name": "businessUnitIdOrWallet", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "pg", "in": "query", "required": false, "schema": { "type": "integer", "default": 1 } },
+          { "name": "pgSize", "in": "query", "required": false, "schema": { "type": "integer", "default": 25 } }
+        ],
+        "responses": {
+          "200": { "description": "List of owned payment links" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden: caller does not own business or wallet" }
+        }
+      }
+    },
+    "/rest/v1/payment/{businessUnitId}/link/{id}": {
+      "delete": {
+        "tags": ["Payment Links"],
+        "summary": "Delete an owned payment link",
+        "parameters": [
+          { "name": "businessUnitId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Payment link removed" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden: caller does not own payment link" },
+          "404": { "description": "Payment link not found" }
+        }
+      }
+    },
+    "/rest/v1/payment/initiate": {
+      "post": {
+        "tags": ["Business Payment Authorization Flow"],
+        "summary": "Initiate a direct payment capture or quotation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["businessUnitId", "concept", "account"],
+                "properties": {
+                  "businessUnitId": { "type": "string" },
+                  "amount": { "type": "number" },
+                  "concept": { "type": "string" },
+                  "account": { "type": "string" },
+                  "feeAssumedBy": { "type": "string", "enum": ["payer", "collector"] },
+                  "paymentAuthorizationToken": { "type": "string" },
+                  "customId": { "type": "string" },
+                  "ipnUrl": { "type": "string" },
+                  "intent": { "type": "string", "enum": ["capture", "quotation", "auth"] },
+                  "distribution": { "type": "array", "items": { "$ref": "#/components/schemas/DistributionItem" } },
+                  "subscription": { "$ref": "#/components/schemas/SubscriptionConfig" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Captured or quoted payment result" },
+          "203": { "description": "Two-factor choice required ({status, options, paymentSession})" },
+          "400": { "description": "Validation error" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden or KYC required" },
+          "511": { "description": "TOTP step-up required" }
+        }
+      }
+    },
+    "/rest/v1/payment/authorization/init": {
+      "post": {
+        "tags": ["Business Payment Authorization Flow"],
+        "summary": "Start reusable payer payment authorization flow",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["businessUnitId", "account"],
+                "properties": {
+                  "businessUnitId": { "type": "string" },
+                  "account": { "type": "string" },
+                  "feeAssumedBy": { "type": "string", "enum": ["payer", "collector"] },
+                  "distribution": { "type": "array", "items": { "$ref": "#/components/schemas/DistributionItem" } },
+                  "subscription": { "$ref": "#/components/schemas/SubscriptionConfig" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "203": { "description": "Two-factor channels returned ({status, options, paymentSession})" },
+          "400": { "description": "Validation error" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden" }
+        }
+      }
+    },
+    "/rest/v1/payment/authorization/request": {
+      "post": {
+        "tags": ["Business Payment Authorization Flow"],
+        "summary": "Dispatch a 2FA code to the selected payer channel",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["paymentSession", "channel"],
+                "properties": {
+                  "paymentSession": { "type": "string" },
+                  "channel": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Authorization code sent ({status, paymentSession, paymentAuthorizationToken})" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Payment session expired" }
+        }
+      }
+    },
+    "/rest/v1/payment/authorization/validate": {
+      "post": {
+        "tags": ["Business Payment Authorization Flow"],
+        "summary": "Validate payer 2FA code and issue reusable paymentAuthorizationToken",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["paymentSession", "paymentAuthorizationToken", "code"],
+                "properties": {
+                  "paymentSession": { "type": "string" },
+                  "paymentAuthorizationToken": { "type": "string" },
+                  "code": { "type": "string" },
+                  "recipientAccount": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Authorization approved" },
+          "400": { "description": "Missing parameter" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Invalid or expired code" },
+          "404": { "description": "Payment session expired" }
+        }
+      }
+    },
+    "/rest/v1/operation/order": {
+      "put": {
+        "tags": ["Operations"],
+        "summary": "Create and enqueue a disbursement or service order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["businessUnitId", "sku", "recipientAmount", "recipientAccount", "recipientName", "recipientPhone"],
+                "properties": {
+                  "businessUnitId": { "type": "string" },
+                  "sku": { "type": "string" },
+                  "recipientAmount": { "type": "number" },
+                  "recipientAccount": { "type": "string" },
+                  "recipientName": { "type": "string" },
+                  "recipientPhone": { "type": "string" },
+                  "recipientIdNumber": { "type": "string" },
+                  "recipientEmail": { "type": "string" },
+                  "recipientIso": { "type": "string" },
+                  "recipientRelationship": { "type": "string" },
+                  "reference": { "type": "string" },
+                  "paymentMethod": { "type": "string", "enum": ["WALLET", "PREPAID_CARD_BALANCE"] },
+                  "senderName": { "type": "string" },
+                  "senderPhone": { "type": "string" },
+                  "senderEmail": { "type": "string" },
+                  "speed": { "type": "string" },
+                  "packageId": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Order queued" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden / policy / business approval failure" },
+          "409": { "description": "Duplicate order reference" },
+          "422": { "description": "Validation or synthetic test data error" },
+          "429": { "description": "Rate limit reached" },
+          "511": { "description": "TOTP step-up required" }
+        }
+      }
+    },
+    "/rest/v1/operation/order/{reference}": {
+      "get": {
+        "tags": ["Operations"],
+        "summary": "Get order status and details by reference",
+        "parameters": [
+          { "name": "reference", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Order status object" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Order not found" }
+        }
+      }
+    },
+    "/rest/v1/operation/budget": {
+      "post": {
+        "tags": ["Operations"],
+        "summary": "Calculate a live quotation/budget for a service SKU",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["sku", "recipientAmount"],
+                "properties": {
+                  "businessUnitId": { "type": "string" },
+                  "sku": { "type": "string" },
+                  "recipientAmount": { "type": "number" },
+                  "paymentMethod": { "type": "string" },
+                  "recipientIso": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Quotation result (or soft-200 {success:false, error} payload)" }
+        }
+      }
+    },
+    "/rest/v1/operation/p2p": {
+      "get": {
+        "tags": ["Operations"],
+        "summary": "List paginated P2P operations",
+        "parameters": [
+          { "name": "pg", "in": "query", "required": false, "schema": { "type": "integer", "default": 1 } },
+          { "name": "pgSize", "in": "query", "required": false, "schema": { "type": "integer", "default": 25 } },
+          { "name": "start", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "end", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated P2P operations" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/rest/v1/operation/delivery-zone/{iso2}": {
+      "get": {
+        "tags": ["Operations"],
+        "summary": "List cash delivery zones for a country ISO2 code",
+        "security": [],
+        "parameters": [
+          { "name": "iso2", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "currency", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "sku", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Delivery zones list" },
+          "422": { "description": "Mismatched currency/sku" }
+        }
+      }
+    },
+    "/rest/v1/wallet": {
+      "get": {
+        "tags": ["Wallet"],
+        "summary": "Get wallet address, balances, remaining quota, and last 5 transactions",
+        "responses": {
+          "200": { "description": "Wallet summary" },
+          "401": { "description": "Unauthorized or restricted to customers" }
+        }
+      }
+    },
+    "/rest/v1/wallet/transactions/{pg}/{pgSize}": {
+      "get": {
+        "tags": ["Wallet"],
+        "summary": "List paginated and filtered wallet transactions",
+        "parameters": [
+          { "name": "pg", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "pgSize", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "walletId", "in": "query", "required": false, "schema": { "type": "integer" } },
+          { "name": "balanceType", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "currency", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "from", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "to", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated wallet transactions" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden wallet access" }
+        }
+      }
+    },
+    "/rest/v1/wallet/transactions/export": {
+      "post": {
+        "tags": ["Wallet"],
+        "summary": "Trigger wallet transactions export via email",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "format": { "type": "string", "enum": ["pdf", "json", "csv"] },
+                  "email": { "type": "string" },
+                  "balanceType": { "type": "string" },
+                  "currency": { "type": "string" },
+                  "q": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Export scheduled" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/rest/v1/wallet/transfer/{uid}": {
+      "post": {
+        "tags": ["Wallet"],
+        "summary": "Execute a P2P/C2C wallet transfer (TOTP required on both sender and recipient)",
+        "parameters": [
+          { "name": "uid", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["amount"],
+                "properties": {
+                  "amount": { "type": "number" },
+                  "memo": { "type": "string" },
+                  "bid": { "type": "string" },
+                  "speed": { "type": "string", "enum": ["express", "regular"] },
+                  "ref": { "type": "string" },
+                  "sess": { "type": "string" },
+                  "totpCode": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Transfer result" },
+          "400": { "description": "Validation / insufficient funds" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden / recipient missing TOTP" },
+          "429": { "description": "Rate limit reached" },
+          "511": { "description": "TOTP step-up required" }
+        }
+      }
+    },
+    "/rest/v1/wallet/transfer/{tid}/cancel": {
+      "delete": {
+        "tags": ["Wallet"],
+        "summary": "Cancel an owned scheduled pending wallet transfer",
+        "parameters": [
+          { "name": "tid", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Transfer cancelled and frozen balance refunded" },
+          "400": { "description": "Transaction already cancelled, confirmed, or not cancellable" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden: transaction does not belong to caller" },
+          "404": { "description": "Transaction not found" }
+        }
+      }
+    }
+  }
+}

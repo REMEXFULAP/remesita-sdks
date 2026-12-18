@@ -1,0 +1,41 @@
+{
+  "auth_prefixed_token": {
+    "serverAccessToken": "Bearer rms_live_abc123",
+    "expectedHeader": "Bearer rms_live_abc123",
+    "rawToken": "rms_live_abc123"
+  },
+  "webhook_hmac": {
+    "secret": "whsec_remesita_test_secret_2026",
+    "timestamp": 1797566400,
+    "payload": "{\"event\":\"payment.completed\",\"reference\":\"RM123456\",\"amount\":125.5,\"currency\":\"USD\"}",
+    "rawHex": "d11a334a783ca88237629358998bbac1cc0f0e5aac40ec07e4f55b59d6bf978e",
+    "stampedHex": "33afc073cc87a5d871e66962c9fd82da89d124a9303e91310fc1d87db55d4f0d",
+    "expectedHeader": "t=1797566400,v1=33afc073cc87a5d871e66962c9fd82da89d124a9303e91310fc1d87db55d4f0d"
+  },
+  "endpoints": [
+    { "resource": "auth", "method": "POST", "path": "/rest/v1/auth" },
+    { "resource": "account", "method": "GET", "path": "/rest/v1/me" },
+    { "resource": "account", "method": "PATCH", "path": "/rest/v1/me" },
+    { "resource": "account", "method": "GET", "path": "/rest/v1/business" },
+    { "resource": "account", "method": "GET", "path": "/rest/v1/user/lookup-code/{code}" },
+    { "resource": "account", "method": "GET", "path": "/rest/v1/balance" },
+    { "resource": "account", "method": "GET", "path": "/rest/v1/limits" },
+    { "resource": "paymentLinks", "method": "POST", "path": "/rest/v1/payment-link" },
+    { "resource": "paymentLinks", "method": "GET", "path": "/rest/v1/payment/{businessUnitIdOrWallet}/links" },
+    { "resource": "paymentLinks", "method": "DELETE", "path": "/rest/v1/payment/{businessUnitId}/link/{id}" },
+    { "resource": "paymentAuth", "method": "POST", "path": "/rest/v1/payment/initiate" },
+    { "resource": "paymentAuth", "method": "POST", "path": "/rest/v1/payment/authorization/init" },
+    { "resource": "paymentAuth", "method": "POST", "path": "/rest/v1/payment/authorization/request" },
+    { "resource": "paymentAuth", "method": "POST", "path": "/rest/v1/payment/authorization/validate" },
+    { "resource": "orders", "method": "PUT", "path": "/rest/v1/operation/order" },
+    { "resource": "orders", "method": "GET", "path": "/rest/v1/operation/order/{reference}" },
+    { "resource": "orders", "method": "POST", "path": "/rest/v1/operation/budget" },
+    { "resource": "orders", "method": "GET", "path": "/rest/v1/operation/p2p" },
+    { "resource": "orders", "method": "GET", "path": "/rest/v1/operation/delivery-zone/{iso2}" },
+    { "resource": "wallet", "method": "GET", "path": "/rest/v1/wallet" },
+    { "resource": "wallet", "method": "GET", "path": "/rest/v1/wallet/transactions/{pg}/{pgSize}" },
+    { "resource": "wallet", "method": "POST", "path": "/rest/v1/wallet/transactions/export" },
+    { "resource": "wallet", "method": "POST", "path": "/rest/v1/wallet/transfer/{uid}" },
+    { "resource": "wallet", "method": "DELETE", "path": "/rest/v1/wallet/transfer/{tid}/cancel" }
+  ]
+}

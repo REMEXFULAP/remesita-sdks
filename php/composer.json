@@ -1,0 +1,27 @@
+{
+  "name": "remexfulap/remesita-sdk",
+  "description": "Official PHP SDK for the Remesita REST API",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=7.4",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6 || ^10.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "Remesita\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Remesita\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  }
+}

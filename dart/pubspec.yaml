@@ -1,0 +1,8 @@
+name: remesita_sdk
+description: Official Dart SDK for the Remesita REST API (auth, account, payment links, payment authorization, orders, wallet, and webhooks).
+version: 1.0.0
+homepage: https://remesita.com
+repository: https://github.com/REMEXFULAP/remesita-sdks
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'

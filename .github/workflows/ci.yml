@@ -1,0 +1,117 @@
+name: Remesita SDKs CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate OpenAPI spec and contract vectors
+        run: |
+          node -e '
+            const fs = require("fs");
+            const spec = JSON.parse(fs.readFileSync("spec/openapi.json", "utf8"));
+            const vectors = JSON.parse(fs.readFileSync("spec/fixtures/contract-vectors.json", "utf8"));
+            for (const ep of vectors.endpoints) {
+              const pathItem = spec.paths[ep.path];
+              if (!pathItem || !pathItem[ep.method.toLowerCase()]) {
+                throw new Error(`Missing ${ep.method} ${ep.path} in spec/openapi.json`);
+              }
+            }
+            console.log(`Validated ${vectors.endpoints.length} endpoints in spec/openapi.json`);
+          '
+
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: ['7.4', '8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+      - name: Lint and run PHP SDK tests
+        working-directory: php
+        run: |
+          find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/run.php
+
+  typescript:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Typecheck and test TypeScript SDK
+        working-directory: typescript
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm test
+
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Python SDK tests
+        working-directory: python
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Vet and test Go SDK
+        working-directory: go
+        run: |
+          go vet ./...
+          go test -v ./...
+
+  dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.2.3'
+      - name: Analyze and test Dart SDK
+        working-directory: dart
+        run: |
+          dart analyze
+          dart run test/remesita_sdk_test.dart
+
+  csharp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build and test C# SDK
+        working-directory: csharp
+        run: dotnet test --configuration Release
