@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-label="Remesita SDKs Spec-First Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07131D"/>
+      <stop offset="100%" stop-color="#0C1E2E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#29E3B5"/>
+      <stop offset="100%" stop-color="#20B6E0"/>
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="520" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1118" height="518" rx="19" fill="none" stroke="#1B344D" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="700">Spec-First Multi-Language Architecture</text>
+  <text x="48" y="80" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14">Single OpenAPI 3.0 source of truth driving 6 zero-dependency SDKs validated against shared contract vectors</text>
+
+  <!-- Column 1: Contract Layer -->
+  <g filter="url(#glow)">
+    <rect x="48" y="118" width="260" height="332" rx="14" fill="#102234" stroke="#1F3E5C" stroke-width="1.5"/>
+    <rect x="48" y="118" width="260" height="6" rx="3" fill="url(#accent)"/>
+    <text x="72" y="156" fill="#29E3B5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">01 / CANONICAL CONTRACT</text>
+    <text x="72" y="182" fill="#F8FAFC" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Shared Specification</text>
+
+    <rect x="72" y="206" width="212" height="66" rx="10" fill="#0B1724" stroke="#24486A"/>
+    <text x="88" y="232" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">spec/openapi.json</text>
+    <text x="88" y="254" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">24 operations across 6 groups</text>
+
+    <rect x="72" y="288" width="212" height="66" rx="10" fill="#0B1724" stroke="#24486A"/>
+    <text x="88" y="314" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">contract-vectors.json</text>
+    <text x="88" y="336" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Bearer + HMAC-SHA256 vectors</text>
+
+    <rect x="72" y="370" width="212" height="58" rx="10" fill="#0B1724" stroke="#24486A"/>
+    <text x="88" y="395" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" font-weight="600">GitHub Actions Matrix CI</text>
+    <text x="88" y="414" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11.5">Continuous cross-SDK verification</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M 310 284 L 368 284" stroke="url(#accent)" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <polygon points="368,278 380,284 368,290" fill="#20B6E0"/>
+
+  <!-- Column 2: 6 Zero-Dependency SDKs -->
+  <g filter="url(#glow)">
+    <rect x="384" y="118" width="352" height="332" rx="14" fill="#102234" stroke="#1F3E5C" stroke-width="1.5"/>
+    <rect x="384" y="118" width="352" height="6" rx="3" fill="url(#accent)"/>
+    <text x="408" y="156" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">02 / OFFICIAL SDKs (ZERO RUNTIME DEPS)</text>
+    <text x="408" y="182" fill="#F8FAFC" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Idiomatic Client Runtimes</text>
+
+    <!-- 6 language pills (2x3) -->
+    <rect x="408" y="204" width="146" height="58" rx="9" fill="#0B1724" stroke="#284F73"/>
+    <text x="422" y="228" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="14" font-weight="700">PHP &gt;= 7.4</text>
+    <text x="422" y="248" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11">remexfulap/remesita-sdk</text>
+
+    <rect x="566" y="204" width="146" height="58" rx="9" fill="#0B1724" stroke="#284F73"/>
+    <text x="580" y="228" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="14" font-weight="700">TypeScript</text>
+    <text x="580" y="248" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11">@remesita/sdk</text>
+
+    <rect x="408" y="274" width="146" height="58" rx="9" fill="#0B1724" stroke="#284F73"/>
+    <text x="422" y="298" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="14" font-weight="700">Python &gt;= 3.9</text>
+    <text x="422" y="318" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11">remesita-sdk</text>
+
+    <rect x="566" y="274" width="146" height="58" rx="9" fill="#0B1724" stroke="#284F73"/>
+    <text x="580" y="298" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="14" font-weight="700">Go &gt;= 1.21</text>
+    <text x="580" y="318" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11">.../remesita-sdks/go</text>
+
+    <rect x="408" y="344" width="146" height="58" rx="9" fill="#0B1724" stroke="#284F73"/>
+    <text x="422" y="368" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="14" font-weight="700">Dart / Flutter</text>
+    <text x="422" y="388" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11">remesita_sdk</text>
+
+    <rect x="566" y="344" width="146" height="58" rx="9" fill="#0B1724" stroke="#284F73"/>
+    <text x="580" y="368" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="14" font-weight="700">C# / .NET 8</text>
+    <text x="580" y="388" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11">Remesita.Sdk</text>
+
+    <text x="408" y="430" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Auto-Auth · 401 Refresh · 429 Backoff · Typed Errors · HMAC-SHA256</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M 738 284 L 796 284" stroke="url(#accent)" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <polygon points="796,278 808,284 796,290" fill="#29E3B5"/>
+
+  <!-- Column 3: Remesita Platform -->
+  <g filter="url(#glow)">
+    <rect x="812" y="118" width="260" height="332" rx="14" fill="#102234" stroke="#1F3E5C" stroke-width="1.5"/>
+    <rect x="812" y="118" width="260" height="6" rx="3" fill="url(#accent)"/>
+    <text x="836" y="156" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">03 / REMESITA PLATFORM</text>
+    <text x="836" y="182" fill="#F8FAFC" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">API &amp; Webhooks</text>
+
+    <rect x="836" y="206" width="212" height="72" rx="10" fill="#0B1724" stroke="#24486A"/>
+    <text x="852" y="232" fill="#F8FAFC" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">https://api.remesita.com</text>
+    <text x="852" y="253" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">REST v1 · Bearer JWT + TOTP 511</text>
+
+    <rect x="836" y="294" width="212" height="66" rx="10" fill="#0B1724" stroke="#24486A"/>
+    <text x="852" y="320" fill="#20B6E0" font-family="Inter, sans-serif" font-size="13" font-weight="700">Signed IPN Webhooks</text>
+    <text x="852" y="340" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="11.5">t=&lt;ts&gt;,v1=&lt;hmac_sha256&gt;</text>
+
+    <rect x="836" y="376" width="212" height="52" rx="10" fill="#0B1724" stroke="#24486A"/>
+    <text x="852" y="407" fill="#29E3B5" font-family="Inter, sans-serif" font-size="12" font-weight="600">Cloudflare WAF + mTLS Edge</text>
+  </g>
+
+  <text x="48" y="492" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="11.5">REMEXFULAP/remesita-sdks · https://remesita.com/api-docs</text>
+</svg>

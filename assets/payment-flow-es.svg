@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" role="img" aria-label="Flujo de Checkout y Verificación de Webhooks Remesita">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07131D"/>
+      <stop offset="100%" stop-color="#0C1E2E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#29E3B5"/>
+      <stop offset="100%" stop-color="#20B6E0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="340" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1118" height="338" rx="19" fill="none" stroke="#1B344D" stroke-width="1.5"/>
+
+  <text x="40" y="48" fill="#F8FAFC" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Flujo Completo de Checkout y Webhooks</text>
+  <text x="40" y="72" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13.5">Credenciales en servidor, pago en checkout alojado y validación HMAC-SHA256 en tiempo constante</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="104" width="188" height="184" rx="12" fill="#102234" stroke="#1F3E5C" stroke-width="1.5"/>
+  <rect x="40" y="104" width="188" height="4" rx="2" fill="#29E3B5"/>
+  <text x="56" y="132" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">PASO 1</text>
+  <text x="56" y="156" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15" font-weight="700">Crear Pago</text>
+  <text x="56" y="182" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Tu backend invoca:</text>
+  <text x="56" y="204" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11">POST /rest/v1/</text>
+  <text x="56" y="220" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11">payment-link</text>
+  <text x="56" y="252" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">Recibe la URL del</text>
+  <text x="56" y="268" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">checkout alojado</text>
+
+  <path d="M 232 196 L 254 196" stroke="#20B6E0" stroke-width="2"/>
+  <polygon points="252,191 262,196 252,201" fill="#20B6E0"/>
+
+  <!-- Step 2 -->
+  <rect x="264" y="104" width="188" height="184" rx="12" fill="#102234" stroke="#1F3E5C" stroke-width="1.5"/>
+  <rect x="264" y="104" width="188" height="4" rx="2" fill="#20B6E0"/>
+  <text x="280" y="132" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">PASO 2</text>
+  <text x="280" y="156" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15" font-weight="700">El Cliente Paga</text>
+  <text x="280" y="182" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Completa el pago en</text>
+  <text x="280" y="198" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">el checkout Remesita</text>
+  <text x="280" y="232" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">Sin exponer datos</text>
+  <text x="280" y="248" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">sensibles ni llaves</text>
+  <text x="280" y="264" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">en tu frontend</text>
+
+  <path d="M 456 196 L 478 196" stroke="#20B6E0" stroke-width="2"/>
+  <polygon points="476,191 486,196 476,201" fill="#20B6E0"/>
+
+  <!-- Step 3 -->
+  <rect x="488" y="104" width="188" height="184" rx="12" fill="#102234" stroke="#1F3E5C" stroke-width="1.5"/>
+  <rect x="488" y="104" width="188" height="4" rx="2" fill="#29E3B5"/>
+  <text x="504" y="132" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">PASO 3</text>
+  <text x="504" y="156" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15" font-weight="700">Webhook Firmado</text>
+  <text x="504" y="182" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Remesita envía POST</text>
+  <text x="504" y="198" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">hacia ipnUrl con:</text>
+  <text x="504" y="224" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11">X-Remesita-Signature</text>
+  <text x="504" y="244" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10.5">t=&lt;ts&gt;,v1=&lt;hex&gt;</text>
+
+  <path d="M 680 196 L 702 196" stroke="#20B6E0" stroke-width="2"/>
+  <polygon points="700,191 710,196 700,201" fill="#20B6E0"/>
+
+  <!-- Step 4 -->
+  <rect x="712" y="104" width="188" height="184" rx="12" fill="#102234" stroke="#1F3E5C" stroke-width="1.5"/>
+  <rect x="712" y="104" width="188" height="4" rx="2" fill="#20B6E0"/>
+  <text x="728" y="132" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">PASO 4</text>
+  <text x="728" y="156" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15" font-weight="700">Verificar HMAC</text>
+  <text x="728" y="182" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">El SDK valida el body</text>
+  <text x="728" y="204" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11">WebhookVerifier</text>
+  <text x="728" y="232" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">Comparación segura +</text>
+  <text x="728" y="248" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">ventana anti-replay</text>
+  <text x="728" y="264" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">por timestamp</text>
+
+  <path d="M 904 196 L 926 196" stroke="#29E3B5" stroke-width="2"/>
+  <polygon points="924,191 934,196 924,201" fill="#29E3B5"/>
+
+  <!-- Step 5 -->
+  <rect x="936" y="104" width="144" height="184" rx="12" fill="#102234" stroke="#29E3B5" stroke-width="1.5"/>
+  <rect x="936" y="104" width="144" height="4" rx="2" fill="url(#accent)"/>
+  <text x="952" y="132" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">PASO 5</text>
+  <text x="952" y="156" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15" font-weight="700">Acreditar Orden</text>
+  <text x="952" y="186" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Confirmar vía</text>
+  <text x="952" y="206" fill="#20B6E0" font-family="ui-monospace, Menlo, monospace" font-size="11">orders.get(ref)</text>
+  <text x="952" y="236" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">Actualizar estado</text>
+  <text x="952" y="252" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11.5">con idempotencia</text>
+  <text x="952" y="268" fill="#29E3B5" font-family="ui-monospace, Menlo, monospace" font-size="11">HTTP 200 OK</text>
+
+  <text x="40" y="316" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Nunca confíes en un webhook sin validar su firma sobre los bytes crudos del request</text>
+</svg>
